@@ -1,0 +1,66 @@
+dataset:
+  name: "alibustami/UM-DLP-Public-Benchmarking-Dataset"
+  revision: null
+  local_csv_path: "data/dataset.csv"
+  download_if_missing: true
+  force_download: false   # set to true to re-download
+
+models:
+  - "qwen2.5:0.5b"
+  - "qwen2.5:1.5b"
+  - "qwen2.5:3b"
+  - "qwen2.5:7b"
+  - "granite3.1-moe:3b"
+  - "deepseek-r1:7b"  
+  - "mistral:7b"
+  - "llama3.1:8b"
+  - "qwen2.5:0.5b"
+  - "gemma2:9b"
+  - "olmo-3:7b"
+
+
+
+# models:
+#   - "mistral:7b"
+#   - "deepseek-r1:8b"
+#   - "gemma3:12b"
+#   - "gemma3:4b"
+#   - "gemma4:e4b"
+#   - "phi4-mini:3.8b"
+#   - "phi4:14b"
+#   - "qwen3.5:9b"
+#   - "qwen3.5:2b"
+#   - "glm4:9b"
+#   - "gpt-oss:20b"
+#   - "llama3.1:8b"
+
+experiment:
+  runs_per_record: 3
+  validation_limit: 20
+  generation:
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 100
+    stop: []
+    seed: 42
+  prompt_version: "v1"
+
+output:
+  results_dir: "results"
+  logs_dir: "logs"
+  validation_subdir: "validation"
+  full_subdir: "full"
+  checkpoint_file: "checkpoint.json"
+  raw_results_file: "raw_results.csv"
+  run_metrics_file: "run_metrics.csv"
+  summary_metrics_file: "summary_metrics.csv"
+  record_consistency_file: "record_consistency.csv"
+  metadata_file: "experiment_metadata.json"
+  validation_report: "validation_report.txt"
+
+resource_monitoring:
+  sample_interval_seconds: 0.1
+
+retry:
+  max_attempts: 2
+  backoff_seconds: 1
